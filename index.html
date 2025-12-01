@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dagiii — Personal Website</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#7c3aed;--muted:#9aa4b2;--glass:rgba(255,255,255,0.04)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial; background:linear-gradient(180deg,#071029 0%,var(--bg) 100%); color:#e6eef6;line-height:1.5}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;background:linear-gradient(90deg, rgba(255,255,255,0.02), transparent);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
+    .brand{display:flex;gap:12px;align-items:center}
+    .avatar{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,#7c3aed,#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700;color:white}
+    nav a{color:var(--muted);text-decoration:none;margin-left:14px;padding:8px 12px;border-radius:8px}
+    nav a.active,nav a:hover{background:var(--glass);color:#fff}
+    main{max-width:1000px;margin:28px auto;padding:20px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:18px;margin-bottom:18px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+    h1,h2{margin:0 0 8px}
+    .grid{display:grid;gap:16px}
+    .two{grid-template-columns:1fr 320px}
+    p.lead{color:var(--muted)}
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .tag{background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:999px;font-size:13px;color:var(--muted)}
+    footer{color:var(--muted);text-align:center;padding:18px 6px}
+    /* Sections (pages) */
+    section.page{display:none}
+    section.page.active{display:block}
+    /* Favorites list */
+    ul.favs{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+    li.fav{background:rgba(255,255,255,0.02);padding:12px;border-radius:10px}
+    /* Hobby cards */
+    .hobby{display:flex;gap:12px;align-items:flex-start}
+    .hobby .icon{width:48px;height:48px;border-radius:8px;background:linear-gradient(135deg,#06b6d4,#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700}
+    /* Feedback form */
+    form{display:grid;gap:12px}
+    label{font-size:14px;color:var(--muted)}
+    input[type=text],input[type=email],textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:8px;color:#e6eef6;width:100%;min-width:0}
+    button{background:var(--accent);border:none;padding:10px 14px;border-radius:10px;color:white;font-weight:600;cursor:pointer}
+    .muted{color:var(--muted);font-size:13px}
+    /* Responsive */
+    @media (max-width:840px){.two{grid-template-columns:1fr}nav a{margin-left:8px;padding:8px 10px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="avatar">DT</div>
+      <div>
+        <div style="font-weight:700">Dagiii</div>
+        <div class="muted" style="font-size:13px">Student • Developer • Curious mind</div>
+      </div>
+    </div>
+    <nav aria-label="Main navigation">
+      <a href="#home" data-target="home" class="navlink active">Home</a>
+      <a href="#about" data-target="about" class="navlink">About</a>
+      <a href="#favorites" data-target="favorites" class="navlink">Favorites</a>
+      <a href="#hobbies" data-target="hobbies" class="navlink">Hobbies</a>
+      <a href="#feedback" data-target="feedback" class="navlink">Feedback</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="page active card">
+      <div class="grid two">
+        <div>
+          <h1>Hello — I'm Dagiii.</h1>
+          <p class="lead">A 22-year-old computer science student who loves building web apps, learning new tools, and exploring ideas about consciousness and creativity. This site is a small window into what I like and what I do.</p>
+
+          <div class="tags" aria-hidden="true">
+            <span class="tag">Java</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">HTML/CSS/JS</span>
+            <span class="tag">RAG</span>
+            <span class="tag">UX</span>
+          </div>
+
+          <div style="margin-top:16px">
+            <a class="muted" href="#about" data-target="about">Learn more →</a>
+          </div>
+        </div>
+        <aside>
+          <div style="background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:12px">
+            <h2 style="font-size:18px;margin-bottom:6px">Quick Info</h2>
+            <p class="muted">Location: Addis Ababa · Student at St. Mary University</p>
+            <p class="muted">Open to small freelance web projects.</p>
+            <div style="margin-top:8px"><strong>Contact:</strong> <span class="muted">dagiii@example.com</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="page card">
+      <h2>About Me</h2>
+      <p class="muted">Short biography, education background, personality, and goals.</p>
+      <div style="margin-top:12px">
+        <p><strong>Education:</strong> B.Sc. Computer Science — St. Mary University (ongoing). Focus on backend Java and databases.</p>
+        <p><strong>Personality:</strong> Curious, persistent, collaborative. I enjoy breaking problems down and learning from mistakes.</p>
+        <p><strong>Goals:</strong> Build useful web apps, contribute to real products, and learn machine learning and information retrieval (RAG).</p>
+      </div>
+    </section>
+
+    <!-- FAVORITES -->
+    <section id="favorites" class="page card">
+      <h2>Favorites</h2>
+      <p class="muted">A snapshot of some of my favorite things.</p>
+      <ul class="favs" style="margin-top:12px">
+        <li class="fav"><strong>Food:</strong><div class="muted">Injera & wot, spicy stews</div></li>
+        <li class="fav"><strong>Movie:</strong><div class="muted">Inception</div></li>
+        <li class="fav"><strong>Music:</strong><div class="muted">Chill electronic, instrumental hip-hop</div></li>
+        <li class="fav"><strong>Book:</strong><div class="muted">"Gödel, Escher, Bach" & other curious books</div></li>
+        <li class="fav"><strong>Language:</strong><div class="muted">Amharic & English</div></li>
+        <li class="fav"><strong>Tech:</strong><div class="muted">Java, SQL, Node.js, simple RAG experiments</div></li>
+      </ul>
+    </section>
+
+    <!-- HOBBIES -->
+    <section id="hobbies" class="page card">
+      <h2>Hobbies</h2>
+      <p class="muted">What I like to do in my free time.</p>
+      <div style="margin-top:12px;display:grid;gap:12px">
+        <div class="hobby">
+          <div class="icon">C</div>
+          <div>
+            <strong>Coding projects</strong>
+            <div class="muted">Small web apps, experimenting with RAG and data visualization.</div>
+          </div>
+        </div>
+        <div class="hobby">
+          <div class="icon">R</div>
+          <div>
+            <strong>Reading & learning</strong>
+            <div class="muted">Books on logic, AI, philosophy, and system design.</div>
+          </div>
+        </div>
+        <div class="hobby">
+          <div class="icon">M</div>
+          <div>
+            <strong>Music & exploring sounds</strong>
+            <div class="muted">Making playlists and discovering instrumental tracks for focus.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEEDBACK -->
+    <section id="feedback" class="page card">
+      <h2>Feedback</h2>
+      <p class="muted">I'd love to hear your thoughts. Submissions are saved locally (in your browser) for demo purposes.</p>
+      <form id="feedbackForm" class="card" onsubmit="return handleSubmit(event)">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" placeholder="Your name" required />
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@domain.com" required />
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="What would you like to say?" required></textarea>
+
+        <div style="display:flex;gap:8px;align-items:center">
+          <button type="submit">Send feedback</button>
+          <div id="status" class="muted"></div>
+        </div>
+      </form>
+
+      <div style="margin-top:12px" class="card">
+        <h3 style="margin:0 0 8px">Previous feedback (demo)</h3>
+        <div id="feedbackList" class="muted">No feedback yet.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="muted">Made with curiosity • You can edit this file and host it on GitHub Pages</div>
+  </footer>
+
+  <script>
+    // Simple navigation: switch sections and update active link
+    document.querySelectorAll('.navlink').forEach(a=>a.addEventListener('click', e=>{
+      e.preventDefault();
+      const target = a.dataset.target;
+      showPage(target);
+      history.pushState({page:target}, '', '#'+target);
+    }));
+
+    function showPage(id){
+      document.querySelectorAll('section.page').forEach(s=>s.classList.remove('active'));
+      const el = document.getElementById(id);
+      if(el) el.classList.add('active');
+      document.querySelectorAll('nav a').forEach(n=>n.classList.toggle('active', n.dataset.target===id));
+    }
+
+    // Load page from hash on startup
+    const start = location.hash.replace('#','') || 'home';
+    showPage(start);
+
+    window.addEventListener('popstate', e=>{
+      const pg = (e.state && e.state.page) || location.hash.replace('#','') || 'home';
+      showPage(pg);
+    });
+
+    // Feedback form: save to localStorage and show list
+    function getFeedback(){
+      try{ const raw = localStorage.getItem('demo_feedback'); return raw?JSON.parse(raw):[] }catch(e){return[]}
+    }
+    function saveFeedback(list){ localStorage.setItem('demo_feedback',JSON.stringify(list)) }
+    function renderFeedback(){
+      const list = getFeedback();
+      const container = document.getElementById('feedbackList');
+      if(!list.length){ container.innerText = 'No feedback yet.'; return }
+      container.innerHTML = list.map(f=>`<div style="padding:8px;border-bottom:1px dashed rgba(255,255,255,0.03)"><strong>${escapeHtml(f.name)}</strong> <span class=\"muted\">(${escapeHtml(f.email)})</span><div class=\"muted\">${escapeHtml(f.message)}</div></div>`).join('')
+    }
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name||!email||!message) return false;
+      const list = getFeedback();
+      list.unshift({name,email,message,date:new Date().toISOString()});
+      saveFeedback(list.slice(0,50));
+      document.getElementById('status').innerText = 'Saved locally — thank you!';
+      e.target.reset();
+      renderFeedback();
+      return false;
+    }
+    function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"})[c]) }
+
+    // Render existing feedback on load
+    renderFeedback();
+  </script>
+</body>
+</html>
